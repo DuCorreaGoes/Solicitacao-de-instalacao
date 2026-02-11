@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solicitação de Instalação</title>
-    <!-- jsPDF para geração de PDF -->
+    <title>Sistema de Gestão de Instalações</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         * {
@@ -15,9 +14,171 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             min-height: 100vh;
             padding: 20px;
+        }
+
+        /* ============================================
+           LOGIN SCREEN
+           ============================================ */
+        
+        #loginScreen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            z-index: 2000;
+        }
+
+        #loginScreen.hidden {
+            display: none;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 420px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #1e3c72;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .login-tab {
+            flex: 1;
+            padding: 12px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .login-tab.active {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .login-form {
+            display: none;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .login-form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .login-form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .login-form-group input:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30, 60, 114, 0.4);
+        }
+
+        .login-error {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        .login-success {
+            background: #efe;
+            color: #3a3;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .login-success.show {
+            display: block;
+        }
+
+        /* ============================================
+           MAIN APP
+           ============================================ */
+
+        #mainApp {
+            display: none;
+        }
+
+        #mainApp.show {
+            display: block;
         }
 
         .container {
@@ -30,30 +191,99 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
-            padding: 30px;
-            text-align: center;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .header h1 {
-            font-size: 24px;
-            margin-bottom: 8px;
+        .header-left h1 {
+            font-size: 22px;
+            margin-bottom: 4px;
         }
 
         .user-info {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px 20px;
             border-radius: 8px;
-            margin-top: 15px;
+            text-align: right;
+        }
+
+        .user-info-email {
             font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .user-info-name {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 2px;
+        }
+
+        .user-info-role {
+            font-size: 11px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .admin-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .admin-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .admin-btn.has-pending {
+            background: #ff6b6b;
+            border-color: #ff5252;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
         }
 
         .form-content {
             padding: 30px;
         }
 
-        /* Split Layout */
         .split-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -67,6 +297,7 @@
 
         .form-group {
             margin-bottom: 24px;
+            position: relative;
         }
 
         label {
@@ -77,8 +308,44 @@
             font-size: 14px;
         }
 
+        .field-with-unknown {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .field-with-unknown input,
+        .field-with-unknown select,
+        .field-with-unknown textarea {
+            flex: 1;
+        }
+
+        .unknown-btn {
+            padding: 12px 16px;
+            background: #f0f0f0;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #666;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .unknown-btn:hover {
+            background: #e8e8e8;
+        }
+
+        .unknown-btn.active {
+            background: #ffc107;
+            border-color: #ffa000;
+            color: #000;
+        }
+
         input[type="text"],
         input[type="email"],
+        input[type="password"],
+        input[type="tel"],
         input[type="date"],
         input[type="time"],
         input[type="number"],
@@ -97,8 +364,15 @@
         select:focus,
         textarea:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        }
+
+        input:disabled,
+        select:disabled,
+        textarea:disabled {
+            background: #f5f5f5;
+            cursor: not-allowed;
         }
 
         textarea {
@@ -106,22 +380,45 @@
             min-height: 80px;
         }
 
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input[type="radio"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .radio-option label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
         .btn-primary {
             width: 100%;
-            padding: 12px 16px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 14px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
             border: none;
             border-radius: 8px;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.3s;
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 10px 25px rgba(30, 60, 114, 0.4);
         }
 
         .btn-primary:disabled {
@@ -134,8 +431,8 @@
             width: 100%;
             padding: 12px 16px;
             background: white;
-            color: #667eea;
-            border: 2px solid #667eea;
+            color: #1e3c72;
+            border: 2px solid #1e3c72;
             border-radius: 8px;
             font-size: 15px;
             font-weight: 600;
@@ -144,7 +441,7 @@
         }
 
         .btn-secondary:hover {
-            background: #667eea;
+            background: #1e3c72;
             color: white;
         }
 
@@ -181,7 +478,10 @@
             background: #218838;
         }
 
-        /* Modal */
+        /* ============================================
+           MODAL STYLES
+           ============================================ */
+
         .modal {
             display: none;
             position: fixed;
@@ -228,7 +528,7 @@
         }
 
         .modal-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
             padding: 20px 30px;
             display: flex;
@@ -251,246 +551,56 @@
         }
 
         .close:hover {
-            transform: scale(1.2);
+            transform: scale(1.1);
         }
 
         .modal-body {
             padding: 30px;
-            max-height: calc(85vh - 140px);
+            max-height: calc(85vh - 80px);
             overflow-y: auto;
         }
 
-        .modal-footer {
-            padding: 20px 30px;
-            border-top: 1px solid #e0e0e0;
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
         }
 
-        .modal-body .form-group {
-            margin-bottom: 20px;
-        }
-
-        .modal-body input,
-        .modal-body select {
+        table {
             width: 100%;
-            padding: 10px;
-            border: 2px solid #e0e0e0;
-            border-radius: 6px;
-            font-size: 14px;
+            border-collapse: collapse;
         }
 
-        .lista-itens {
-            max-height: 300px;
-            overflow-y: auto;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 10px;
-        }
-
-        .item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        th, td {
             padding: 12px;
-            margin-bottom: 8px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
             background: #f8f9fa;
-            border-radius: 6px;
-            transition: all 0.2s;
-        }
-
-        .item:hover {
-            background: #e9ecef;
-        }
-
-        .item-info {
-            flex: 1;
-        }
-
-        .item-nome {
             font-weight: 600;
             color: #333;
-            margin-bottom: 4px;
         }
 
-        .item-detalhes {
-            font-size: 13px;
-            color: #666;
+        tr:hover {
+            background: #f8f9fa;
         }
 
-        .item-actions {
+        .action-buttons {
             display: flex;
             gap: 8px;
         }
 
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .badge-vendedor {
-            background: #e3f2fd;
-            color: #1976d2;
-        }
-
-        .badge-gerente {
-            background: #fff3e0;
-            color: #f57c00;
-        }
-
-        .badge-tecnico {
-            background: #f3e5f5;
-            color: #7b1fa2;
-        }
-
-        /* Cards de Rádios */
-        .radios-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .radio-card {
+        .card {
             background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            border: 2px solid #e0e0e0;
-            cursor: pointer;
-            transition: all 0.2s;
-            position: relative;
-        }
-
-        .radio-card:hover {
-            border-color: #667eea;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
-        }
-
-        .radio-card.selected {
-            border-color: #667eea;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-        }
-
-        .radio-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .radio-modelo {
-            font-weight: 600;
-            color: #333;
-            font-size: 14px;
-        }
-
-        .checkmark {
-            width: 20px;
-            height: 20px;
-            border: 2px solid #667eea;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .checkmark.checked::after {
-            content: '✓';
-            color: #667eea;
-            font-weight: bold;
-        }
-
-        /* Repetidoras */
-        .repetidora-card {
-            background: #f8f9fa;
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
             padding: 20px;
+            border-radius: 8px;
             margin-bottom: 20px;
         }
 
-        .repetidora-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .card h3 {
             margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #e0e0e0;
-        }
-
-        .repetidora-numero {
-            font-weight: 700;
-            color: #667eea;
-            font-size: 16px;
-        }
-
-        .radio-group {
-            display: flex;
-            gap: 15px;
-            margin-top: 8px;
-        }
-
-        .radio-option {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .radio-option input[type="radio"] {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-        }
-
-        .radio-option label {
-            margin: 0;
-            cursor: pointer;
-            font-weight: normal;
-        }
-
-        .selected-radios {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
-            border: 2px dashed #667eea;
-            border-radius: 12px;
-            padding: 15px;
-            margin-top: 15px;
-            min-height: 60px;
-        }
-
-        .selected-radios-title {
-            font-weight: 600;
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-
-        .selected-radios-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .selected-radio-chip {
-            background: white;
-            border: 1px solid #667eea;
-            color: #667eea;
-            padding: 6px 12px;
-            border-radius: 16px;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .selected-radio-chip .remove {
-            cursor: pointer;
-            font-weight: bold;
-            color: #dc3545;
+            color: #1e3c72;
         }
 
         .alert {
@@ -511,270 +621,464 @@
             color: #0c5460;
         }
 
-        .alert-success {
-            background: #d4edda;
-            border: 1px solid #28a745;
-            color: #155724;
+        /* Checkbox lists */
+        .checkbox-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
         }
 
-        /* Responsivo */
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: #f0f0f0;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* Contact and address fields */
+        .contact-list, .address-list {
+            margin-top: 15px;
+        }
+
+        .contact-item, .address-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .remove-item-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .add-item-btn {
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add-item-btn:hover {
+            background: #218838;
+        }
+
+        /* Address selector */
+        .address-selector {
+            margin-top: 10px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .address-option {
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+
+        .address-option:hover {
+            background: #e9ecef;
+        }
+
+        .address-option.selected {
+            background: #1e3c72;
+            color: white;
+        }
+
         @media (max-width: 768px) {
             .split-row {
                 grid-template-columns: 1fr;
             }
 
-            .radios-grid {
-                grid-template-columns: 1fr;
+            .header {
+                flex-direction: column;
+                gap: 15px;
             }
 
-            .modal-content {
-                width: 95%;
-                margin: 5% auto;
+            .user-info {
+                width: 100%;
             }
-        }
 
-        .hidden {
-            display: none !important;
-        }
-
-        .readonly {
-            background-color: #f0f0f0 !important;
-            cursor: not-allowed !important;
-        }
-
-        /* Auditoria */
-        .audit-log {
-            max-height: 400px;
-            overflow-y: auto;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 15px;
-        }
-
-        .audit-entry {
-            padding: 10px;
-            border-left: 3px solid #667eea;
-            background: #f8f9fa;
-            margin-bottom: 10px;
-            border-radius: 4px;
-        }
-
-        .audit-time {
-            font-size: 12px;
-            color: #666;
-        }
-
-        .audit-user {
-            font-weight: 600;
-            color: #333;
-        }
-
-        .audit-change {
-            margin-top: 5px;
-            font-size: 13px;
+            .admin-controls {
+                width: 100%;
+                justify-content: center;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>📋 Solicitação de Instalação</h1>
-            <p>Sistema de Gestão de Instalações</p>
-            <div class="user-info" id="userInfo">
-                Carregando informações do usuário...
+    <!-- ============================================
+         LOGIN SCREEN
+         ============================================ -->
+    <div id="loginScreen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🔧 Sistema de Instalações</h1>
+                <p>Faça login ou crie sua conta</p>
+            </div>
+
+            <div class="login-tabs">
+                <button class="login-tab active" onclick="switchTab('login')">Login</button>
+                <button class="login-tab" onclick="switchTab('register')">Criar Conta</button>
+            </div>
+
+            <div class="login-error" id="loginError"></div>
+            <div class="login-success" id="loginSuccess"></div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="login-form active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="login-form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="login-form-group">
+                        <label>Senha</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="login-btn">Entrar</button>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="login-form">
+                <form onsubmit="handleRegister(event)">
+                    <div class="login-form-group">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="login-form-group">
+                        <label>Senha</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    <div class="login-form-group">
+                        <label>Confirmar Senha</label>
+                        <input type="password" id="registerPasswordConfirm" required minlength="6">
+                    </div>
+                    <button type="submit" class="login-btn">Criar Conta</button>
+                </form>
             </div>
         </div>
+    </div>
 
-        <div class="form-content">
-            <!-- Alerta de rascunho -->
-            <div id="alertRascunho" class="alert alert-info hidden">
-                <strong>Rascunho encontrado!</strong> Deseja continuar de onde parou?
-                <div style="margin-top: 10px;">
-                    <button onclick="restaurarRascunho()" class="btn-small btn-success">Sim, restaurar</button>
-                    <button onclick="descartarRascunho()" class="btn-small btn-danger">Não, começar novo</button>
+    <!-- ============================================
+         MAIN APPLICATION
+         ============================================ -->
+    <div id="mainApp">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <h1>📋 Solicitação de Instalação</h1>
                 </div>
-            </div>
-
-            <form id="installationForm">
-                <!-- Vendedor e Cliente -->
-                <div class="split-row">
-                    <div class="form-group">
-                        <label for="vendedor">Vendedor Responsável *</label>
-                        <select id="vendedor" name="vendedor" required>
-                            <option value="">Selecione...</option>
-                        </select>
-                        <button type="button" id="btnGerenciarPessoas" class="btn-secondary" style="margin-top: 10px;">
+                <div>
+                    <div class="user-info">
+                        <div class="user-info-email" id="headerEmail"></div>
+                        <div class="user-info-name" id="headerName"></div>
+                        <div class="user-info-role" id="headerRole"></div>
+                    </div>
+                    <div class="admin-controls" id="adminControls" style="display: none;">
+                        <button class="admin-btn" onclick="openPendingRequests()">
+                            <span id="pendingBadge">📬 Solicitações Pendentes</span>
+                        </button>
+                        <button class="admin-btn" onclick="openManageUsers()">
                             👥 Gerenciar Colaboradores
                         </button>
                     </div>
-
-                    <div class="form-group">
-                        <label for="cliente">Cliente *</label>
-                        <select id="cliente" name="cliente" required>
-                            <option value="">Selecione...</option>
-                        </select>
-                        <button type="button" id="btnEditarClientes" class="btn-secondary" style="margin-top: 10px;">
-                            Gerenciar Clientes
-                        </button>
-                    </div>
+                    <button class="logout-btn" onclick="logout()">Sair</button>
                 </div>
+            </div>
 
-                <!-- Endereço -->
-                <div class="full-row">
-                    <div class="form-group">
-                        <label for="endereco">Endereço de Instalação</label>
-                        <input type="text" id="endereco" name="endereco" placeholder="Rua, número, bairro">
-                    </div>
-                </div>
-
-                <!-- Data e Horário -->
-                <div class="split-row">
-                    <div class="form-group">
-                        <label for="dataInstalacao">Data da Instalação *</label>
-                        <input type="date" id="dataInstalacao" name="dataInstalacao" required>
-                        <div id="avisoTempo" class="alert alert-warning" style="display: none; margin-top: 10px;">
-                            ⚠️ Atenção: Menos de 24h para a instalação!
+            <!-- Form Content -->
+            <div class="form-content">
+                <form id="installationForm">
+                    <!-- Responsável -->
+                    <div class="full-row">
+                        <div class="form-group">
+                            <label>Responsável *</label>
+                            <input type="text" id="responsavel" readonly required>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="horarioInstalacao">Horário *</label>
-                        <input type="time" id="horarioInstalacao" name="horarioInstalacao" required>
-                    </div>
-                </div>
+                    <!-- Cliente -->
+                    <div class="split-row">
+                        <div class="form-group">
+                            <label>Cliente *</label>
+                            <div class="field-with-unknown">
+                                <select id="cliente" required>
+                                    <option value="">Selecione...</option>
+                                </select>
+                                <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'cliente')">Não sei</button>
+                            </div>
+                            <button type="button" class="btn-secondary btn-small" onclick="openClientManager()" style="margin-top: 10px;">
+                                ✏️ Gerenciar Clientes
+                            </button>
+                        </div>
 
-                <!-- Sistema e Banda -->
-                <div class="split-row">
-                    <div class="form-group">
-                        <label for="tipoSistema">Tipo de Sistema *</label>
-                        <select id="tipoSistema" name="tipoSistema" required>
-                            <option value="">Selecione...</option>
-                            <option value="Analógico">Analógico</option>
-                            <option value="Digital">Digital</option>
-                            <option value="Híbrido">Híbrido</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="bandaFrequencia">Banda de Frequência *</label>
-                        <select id="bandaFrequencia" name="bandaFrequencia" required>
-                            <option value="">Selecione...</option>
-                            <option value="VHF">VHF</option>
-                            <option value="UHF">UHF</option>
-                            <option value="800 MHz">800 MHz</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Quantidade de Repetidoras -->
-                <div class="form-group">
-                    <label for="quantidadeRepetidoras">Quantidade de Repetidoras *</label>
-                    <input type="number" id="quantidadeRepetidoras" name="quantidadeRepetidoras" 
-                           min="0" max="10" value="0" required>
-                </div>
-
-                <!-- Container dinâmico de repetidoras -->
-                <div id="repetidorasContainer"></div>
-
-                <!-- Frequência e Bateria -->
-                <div class="split-row">
-                    <div class="form-group">
-                        <label for="frequenciaLicenciada">Frequência Licenciada *</label>
-                        <select id="frequenciaLicenciada" name="frequenciaLicenciada" required>
-                            <option value="">Selecione...</option>
-                            <option value="Sim">Sim</option>
-                            <option value="Não">Não</option>
-                            <option value="Em processo">Em processo</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="bateria">Bateria *</label>
-                        <select id="bateria" name="bateria" required>
-                            <option value="">Selecione...</option>
-                            <option value="Comum">Comum</option>
-                            <option value="Estacionária">Estacionária</option>
-                            <option value="Nobreak">Nobreak</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Rádios Portáteis -->
-                <div class="form-group">
-                    <label>Rádios Portáteis</label>
-                    <button type="button" id="btnGerenciarRadios" class="btn-secondary">
-                        📻 Gerenciar Modelos de Rádios
-                    </button>
-                    
-                    <div id="radiosSelectedContainer" class="selected-radios">
-                        <div class="selected-radios-title">Rádios Selecionados:</div>
-                        <div class="selected-radios-list" id="radiosSelectedList">
-                            <span style="color: #999; font-size: 13px;">Nenhum rádio selecionado</span>
+                        <div class="form-group">
+                            <label>Endereço *</label>
+                            <div class="field-with-unknown">
+                                <select id="endereco" required disabled>
+                                    <option value="">Selecione um cliente primeiro</option>
+                                </select>
+                                <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'endereco')">Não sei</button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Canais PP -->
-                <div class="form-group">
-                    <label for="canaisPP">Quantidade de Canais PP</label>
-                    <input type="number" id="canaisPP" name="canaisPP" min="0" placeholder="Ex: 16">
-                </div>
+                    <!-- Data e Horário -->
+                    <div class="split-row">
+                        <div class="form-group">
+                            <label>Data da Instalação *</label>
+                            <div class="field-with-unknown">
+                                <input type="date" id="dataInstalacao" required>
+                                <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'dataInstalacao')">Não sei</button>
+                            </div>
+                        </div>
 
-                <!-- Observações -->
-                <div class="form-group">
-                    <label for="observacoes">Observações</label>
-                    <textarea id="observacoes" name="observacoes" rows="4" 
-                              placeholder="Informações adicionais sobre a instalação..."></textarea>
-                </div>
+                        <div class="form-group">
+                            <label>Horário da Instalação</label>
+                            <div class="field-with-unknown">
+                                <input type="time" id="horarioInstalacao">
+                                <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'horarioInstalacao')">Não sei</button>
+                            </div>
+                        </div>
+                    </div>
 
-                <!-- Botões de Ação -->
-                <div class="split-row">
-                    <button type="button" id="btnExportarPDF" class="btn-secondary">
-                        📄 Exportar PDF
-                    </button>
-                    <button type="submit" id="btnSubmit" class="btn-primary">
-                        Enviar Solicitação
-                    </button>
-                </div>
-            </form>
+                    <div class="alert alert-warning" id="avisoTempo" style="display: none;">
+                        ⚠️ Atenção: Instalação agendada para menos de 24 horas!
+                    </div>
+
+                    <!-- Informações Técnicas -->
+                    <div class="card">
+                        <h3>Informações Técnicas</h3>
+
+                        <div class="split-row">
+                            <div class="form-group">
+                                <label>Tipo de Sistema *</label>
+                                <div class="field-with-unknown">
+                                    <select id="tipoSistema" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="Analógico">Analógico</option>
+                                        <option value="Digital">Digital</option>
+                                        <option value="Híbrido">Híbrido</option>
+                                    </select>
+                                    <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'tipoSistema')">Não sei</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Banda de Frequência *</label>
+                                <div class="field-with-unknown">
+                                    <select id="bandaFrequencia" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="VHF">VHF</option>
+                                        <option value="UHF Banda Alta">UHF Banda Alta</option>
+                                        <option value="UHF Banda Baixa">UHF Banda Baixa</option>
+                                    </select>
+                                    <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'bandaFrequencia')">Não sei</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="split-row">
+                            <div class="form-group">
+                                <label>Frequência Licenciada *</label>
+                                <div class="field-with-unknown">
+                                    <select id="frequenciaLicenciada" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="Sim">Sim</option>
+                                        <option value="Não">Não</option>
+                                    </select>
+                                    <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'frequenciaLicenciada')">Não sei</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Bateria *</label>
+                                <div class="field-with-unknown">
+                                    <select id="bateria" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="Sem bateria">Sem bateria</option>
+                                        <option value="Estacionária">Estacionária</option>
+                                        <option value="Nobreak">Nobreak</option>
+                                    </select>
+                                    <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'bateria')">Não sei</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Repetidoras -->
+                        <div class="form-group">
+                            <label>Quantidade de Repetidoras</label>
+                            <div class="field-with-unknown">
+                                <input type="number" id="quantidadeRepetidoras" min="0" max="10" value="0">
+                                <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'quantidadeRepetidoras')">Não sei</button>
+                            </div>
+                        </div>
+
+                        <div id="repetidorasContainer"></div>
+
+                        <!-- Modelos de Rádios Portáteis -->
+                        <div class="form-group">
+                            <label>Modelos de Rádios Portáteis</label>
+                            <div class="field-with-unknown">
+                                <input type="text" id="radiosPortateisDisplay" readonly placeholder="Selecione os modelos...">
+                                <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'radiosPortateisDisplay')">Não sei</button>
+                            </div>
+                            <button type="button" class="btn-secondary btn-small" onclick="openRadiosManager()" style="margin-top: 10px;">
+                                📻 Selecionar Modelos
+                            </button>
+                            <div id="radiosCheckboxList" class="checkbox-list" style="display: none; margin-top: 10px;">
+                                <!-- Will be populated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Canais PP</label>
+                            <div class="field-with-unknown">
+                                <input type="text" id="canaisPP" placeholder="Ex: Canal 1, Canal 2">
+                                <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'canaisPP')">Não sei</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Observações -->
+                    <div class="form-group">
+                        <label>Observações Adicionais</label>
+                        <div class="field-with-unknown">
+                            <textarea id="observacoes" rows="4"></textarea>
+                            <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'observacoes')">Não sei</button>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary">📤 Enviar Solicitação</button>
+                </form>
+            </div>
         </div>
     </div>
 
-    <!-- Modal: Gerenciar Colaboradores -->
-    <div id="modalPessoas" class="modal">
+    <!-- ============================================
+         MODAL: PENDING REGISTRATION REQUESTS
+         ============================================ -->
+    <div id="modalPendingRequests" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📬 Solicitações de Registro Pendentes</h2>
+                <span class="close" data-modal="modalPendingRequests">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="pendingRequestsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         MODAL: MANAGE USERS
+         ============================================ -->
+    <div id="modalManageUsers" class="modal">
         <div class="modal-content">
             <div class="modal-header">
                 <h2>👥 Gerenciar Colaboradores</h2>
-                <span class="close" data-modal="modalPessoas">&times;</span>
+                <span class="close" data-modal="modalManageUsers">&times;</span>
             </div>
             <div class="modal-body">
-                <div class="form-group">
-                    <label for="novaPessoaNome">Nome</label>
-                    <input type="text" id="novaPessoaNome" placeholder="Digite o nome">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Nome</th>
+                                <th>Cargo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
                 </div>
-                <div class="form-group">
-                    <label for="novaPessoaEmail">Email</label>
-                    <input type="email" id="novaPessoaEmail" placeholder="email@exemplo.com">
-                </div>
-                <div class="form-group">
-                    <label for="novaPessoaRole">Função</label>
-                    <select id="novaPessoaRole">
-                        <option value="">Selecione...</option>
-                        <option value="vendedor">Vendedor</option>
-                        <option value="gerente">Gerente</option>
-                        <option value="tecnico">Técnico</option>
-                    </select>
-                </div>
-                <button id="btnAdicionarPessoa" class="btn-primary">Adicionar Pessoa</button>
-
-                <hr style="margin: 20px 0; border: none; border-top: 2px solid #e0e0e0;">
-
-                <div class="lista-itens" id="listaPessoas"></div>
             </div>
         </div>
     </div>
 
-    <!-- Modal: Gerenciar Clientes -->
+    <!-- ============================================
+         MODAL: EDIT USER
+         ============================================ -->
+    <div id="modalEditUser" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Editar Colaborador</h2>
+                <span class="close" data-modal="modalEditUser">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editUserForm">
+                    <input type="hidden" id="editUserEmail">
+                    <div class="form-group">
+                        <label>Nome *</label>
+                        <input type="text" id="editUserName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cargo *</label>
+                        <select id="editUserRole" required>
+                            <option value="">Selecione...</option>
+                            <option value="vendedor">Vendedor</option>
+                            <option value="gerente">Gerente</option>
+                            <option value="tecnico">Técnico</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nova Senha (deixe em branco para não alterar)</label>
+                        <input type="password" id="editUserPassword" minlength="6">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn-primary">Salvar</button>
+                        <button type="button" class="btn-secondary" onclick="closeModal('modalEditUser')">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         MODAL: CLIENT MANAGER
+         ============================================ -->
     <div id="modalClientes" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -782,946 +1086,787 @@
                 <span class="close" data-modal="modalClientes">&times;</span>
             </div>
             <div class="modal-body">
-                <div class="form-group">
-                    <label for="novoCliente">Nome do Cliente</label>
-                    <input type="text" id="novoCliente" placeholder="Digite o nome do cliente">
+                <button class="btn-primary" onclick="openAddClient()" style="margin-bottom: 20px;">+ Adicionar Cliente</button>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Contatos</th>
+                                <th>Endereços</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientsTableBody"></tbody>
+                    </table>
                 </div>
-                <button id="btnAdicionarCliente" class="btn-primary">Adicionar Cliente</button>
-
-                <hr style="margin: 20px 0; border: none; border-top: 2px solid #e0e0e0;">
-
-                <div class="lista-itens" id="listaClientes"></div>
             </div>
         </div>
     </div>
 
-    <!-- Modal: Gerenciar Rádios -->
+    <!-- ============================================
+         MODAL: ADD/EDIT CLIENT
+         ============================================ -->
+    <div id="modalClientForm" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="clientFormTitle">➕ Adicionar Cliente</h2>
+                <span class="close" data-modal="modalClientForm">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="clientForm">
+                    <input type="hidden" id="clientEditIndex">
+                    
+                    <div class="form-group">
+                        <label>Nome do Cliente *</label>
+                        <input type="text" id="clientName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contatos</label>
+                        <div id="contactsList" class="contact-list"></div>
+                        <button type="button" class="add-item-btn" onclick="addContact()">+ Adicionar Contato</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Endereços</label>
+                        <div id="addressesList" class="address-list"></div>
+                        <button type="button" class="add-item-btn" onclick="addAddress()">+ Adicionar Endereço</button>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button type="submit" class="btn-primary">Salvar Cliente</button>
+                        <button type="button" class="btn-secondary" onclick="closeModal('modalClientForm')">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         MODAL: RADIOS MANAGER
+         ============================================ -->
     <div id="modalRadios" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>📻 Gerenciar Rádios</h2>
+                <h2>📻 Gerenciar Modelos de Rádios</h2>
                 <span class="close" data-modal="modalRadios">&times;</span>
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label for="novoRadio">Modelo do Rádio</label>
-                    <input type="text" id="novoRadio" placeholder="Ex: Motorola DEP450">
+                    <input type="text" id="newRadioModel" placeholder="Nome do modelo">
+                    <button class="btn-primary" onclick="addRadioModel()" style="margin-top: 10px;">+ Adicionar Modelo</button>
                 </div>
-                <button id="btnAdicionarRadio" class="btn-primary">Adicionar Modelo</button>
-
-                <hr style="margin: 20px 0; border: none; border-top: 2px solid #e0e0e0;">
-
-                <div class="radios-grid" id="radiosGrid"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Similaridade -->
-    <div id="modalSimilaridade" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="similaridadeTitulo">Item Similar Detectado</h2>
-                <span class="close" data-modal="modalSimilaridade">&times;</span>
-            </div>
-            <div class="modal-body">
-                <p id="similaridadeTexto" style="margin-bottom: 20px;"></p>
-                <div style="display: flex; flex-direction: column; gap: 10px;">
-                    <button id="btnUsarExistente" class="btn-primary">Usar Existente</button>
-                    <button id="btnAdicionarNovo" class="btn-secondary">Adicionar Como Novo</button>
-                    <button id="btnAtualizarNome" class="btn-secondary">Atualizar Nome do Existente</button>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Modelo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="radiosTableBody"></tbody>
+                    </table>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Auditoria -->
-    <div id="modalAuditoria" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>📊 Log de Auditoria</h2>
-                <span class="close" data-modal="modalAuditoria">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div id="auditLog" class="audit-log"></div>
             </div>
         </div>
     </div>
 
     <script>
         // ============================================
-        // SISTEMA DE AUTENTICAÇÃO E PERMISSÕES
-        // ============================================
-        
-        const AUTH = {
-            currentUser: null,
-            
-            // Simulação de login (em produção, usar Google Apps Script)
-            init() {
-                // Em produção: const email = Session.getActiveUser().getEmail();
-                // Por enquanto, simulação para desenvolvimento
-                const email = prompt('Digite seu email para login:') || 'vendedor@exemplo.com';
-                
-                const usuarios = db.get('usuarios') || this.getDefaultUsers();
-                const user = usuarios.find(u => u.email === email);
-                
-                if (user) {
-                    this.currentUser = user;
-                    this.updateUI();
-                    return true;
-                } else {
-                    // Criar usuário padrão como vendedor
-                    const newUser = {
-                        email: email,
-                        nome: email.split('@')[0],
-                        role: 'vendedor'
-                    };
-                    usuarios.push(newUser);
-                    db.save('usuarios', usuarios);
-                    this.currentUser = newUser;
-                    this.updateUI();
-                    return true;
-                }
-            },
-            
-            getDefaultUsers() {
-                return [
-                    { email: 'vendedor@exemplo.com', nome: 'Vendedor', role: 'vendedor' },
-                    { email: 'gerente@exemplo.com', nome: 'Gerente', role: 'gerente' },
-                    { email: 'tecnico@exemplo.com', nome: 'Técnico', role: 'tecnico' }
-                ];
-            },
-            
-            updateUI() {
-                const userInfo = document.getElementById('userInfo');
-                const roleLabels = {
-                    'vendedor': 'Vendedor',
-                    'gerente': 'Gerente',
-                    'tecnico': 'Técnico'
-                };
-                
-                userInfo.innerHTML = `
-                    <strong>${this.currentUser.nome}</strong> (${this.currentUser.email})
-                    <br>
-                    Perfil: <span class="badge badge-${this.currentUser.role}">${roleLabels[this.currentUser.role]}</span>
-                `;
-                
-                // Aplicar permissões
-                PERMISSIONS.apply();
-            },
-            
-            can(action) {
-                return PERMISSIONS.can(action, this.currentUser.role);
-            }
-        };
-
-        const PERMISSIONS = {
-            rules: {
-                'vendedor': {
-                    create: true,
-                    edit_own: true,
-                    edit_others: false,
-                    approve: false,
-                    view_all: true
-                },
-                'tecnico': {
-                    create: false,
-                    edit_own: false,
-                    edit_others: false,
-                    approve: false,
-                    view_all: true
-                },
-                'gerente': {
-                    create: true,
-                    edit_own: true,
-                    edit_others: true,
-                    approve: true,
-                    view_all: true
-                }
-            },
-            
-            can(action, role) {
-                return this.rules[role]?.[action] || false;
-            },
-            
-            apply() {
-                const role = AUTH.currentUser.role;
-                
-                // Técnico: apenas leitura
-                if (role === 'tecnico') {
-                    document.getElementById('btnSubmit').disabled = true;
-                    document.getElementById('btnSubmit').textContent = 'Sem permissão para enviar';
-                    
-                    // Desabilitar todos os inputs
-                    document.querySelectorAll('input, select, textarea, button').forEach(el => {
-                        if (!el.classList.contains('close')) {
-                            el.disabled = true;
-                        }
-                    });
-                }
-                
-                // Vendedor: pode criar e editar próprios
-                if (role === 'vendedor') {
-                    document.getElementById('btnSubmit').disabled = false;
-                }
-                
-                // Gerente: acesso total
-                if (role === 'gerente') {
-                    document.getElementById('btnSubmit').disabled = false;
-                    // Adicionar botão de auditoria
-                    const btnAuditoria = document.createElement('button');
-                    btnAuditoria.textContent = '📊 Ver Auditoria';
-                    btnAuditoria.className = 'btn-secondary';
-                    btnAuditoria.type = 'button';
-                    btnAuditoria.onclick = () => {
-                        AUDIT.show();
-                    };
-                    document.querySelector('.form-content').insertBefore(btnAuditoria, document.getElementById('installationForm'));
-                }
-            }
-        };
-
-        // ============================================
-        // SISTEMA DE AUDITORIA
-        // ============================================
-        
-        const AUDIT = {
-            log(entity, id, field, before, after) {
-                const logs = db.get('auditLogs') || [];
-                
-                const entry = {
-                    entidade: entity,
-                    id: id,
-                    campo: field,
-                    antes: before,
-                    depois: after,
-                    editadoPor: `${AUTH.currentUser.nome} (${AUTH.currentUser.role})`,
-                    dataHora: new Date().toISOString()
-                };
-                
-                logs.push(entry);
-                db.save('auditLogs', logs);
-                
-                console.log('Auditoria registrada:', entry);
-            },
-            
-            show() {
-                const logs = db.get('auditLogs') || [];
-                const container = document.getElementById('auditLog');
-                
-                if (logs.length === 0) {
-                    container.innerHTML = '<p style="text-align: center; color: #999;">Nenhum registro de auditoria</p>';
-                } else {
-                    container.innerHTML = logs.reverse().map(log => `
-                        <div class="audit-entry">
-                            <div class="audit-time">${new Date(log.dataHora).toLocaleString('pt-BR')}</div>
-                            <div class="audit-user">${log.editadoPor}</div>
-                            <div class="audit-change">
-                                <strong>${log.entidade}</strong> #${log.id || 'novo'}<br>
-                                Campo: <code>${log.campo}</code><br>
-                                De: <code>${log.antes}</code> → Para: <code>${log.depois}</code>
-                            </div>
-                        </div>
-                    `).join('');
-                }
-                
-                document.getElementById('modalAuditoria').classList.add('show');
-            }
-        };
-
-        // ============================================
-        // SISTEMA DE AUTOSAVE (RASCUNHO)
-        // ============================================
-        
-        const AUTOSAVE = {
-            draftKey: 'draft_installation',
-            timer: null,
-            
-            init() {
-                // Verificar se existe rascunho ao carregar
-                this.checkDraft();
-                
-                // Monitorar alterações em todos os campos
-                document.querySelectorAll('input, select, textarea').forEach(field => {
-                    field.addEventListener('input', () => {
-                        this.scheduleSave();
-                    });
-                    field.addEventListener('change', () => {
-                        this.scheduleSave();
-                    });
-                });
-            },
-            
-            scheduleSave() {
-                clearTimeout(this.timer);
-                this.timer = setTimeout(() => {
-                    this.save();
-                }, 1000); // Salvar após 1 segundo de inatividade
-            },
-            
-            save() {
-                if (!AUTH.currentUser) return;
-                
-                const formData = this.getFormData();
-                const draft = {
-                    user: AUTH.currentUser.email,
-                    data: formData,
-                    timestamp: new Date().toISOString()
-                };
-                
-                localStorage.setItem(this.draftKey, JSON.stringify(draft));
-                console.log('Rascunho salvo automaticamente');
-            },
-            
-            getFormData() {
-                const form = document.getElementById('installationForm');
-                const formData = new FormData(form);
-                const data = {};
-                
-                for (let [key, value] of formData.entries()) {
-                    data[key] = value;
-                }
-                
-                // Adicionar rádios selecionados
-                data.radiosPortateis = Array.from(radiosSelected);
-                
-                return data;
-            },
-            
-            checkDraft() {
-                const draftStr = localStorage.getItem(this.draftKey);
-                if (!draftStr) return;
-                
-                const draft = JSON.parse(draftStr);
-                
-                // Verificar se é do usuário atual
-                if (draft.user !== AUTH.currentUser.email) return;
-                
-                // Mostrar alerta
-                document.getElementById('alertRascunho').classList.remove('hidden');
-            },
-            
-            restore() {
-                const draftStr = localStorage.getItem(this.draftKey);
-                if (!draftStr) return;
-                
-                const draft = JSON.parse(draftStr);
-                const data = draft.data;
-                
-                // Restaurar campos
-                for (let key in data) {
-                    const field = document.getElementById(key);
-                    if (field && key !== 'radiosPortateis') {
-                        field.value = data[key];
-                    }
-                }
-                
-                // Restaurar rádios selecionados
-                if (data.radiosPortateis) {
-                    radiosSelected.clear();
-                    data.radiosPortateis.forEach(radio => {
-                        radiosSelected.add(radio);
-                    });
-                    renderRadiosSelected();
-                }
-                
-                // Esconder alerta
-                document.getElementById('alertRascunho').classList.add('hidden');
-                
-                alert('Rascunho restaurado com sucesso!');
-            },
-            
-            clear() {
-                localStorage.removeItem(this.draftKey);
-                document.getElementById('alertRascunho').classList.add('hidden');
-            }
-        };
-
-        function restaurarRascunho() {
-            AUTOSAVE.restore();
-        }
-
-        function descartarRascunho() {
-            AUTOSAVE.clear();
-        }
-
-        // ============================================
-        // EXPORTAÇÃO DE PDF
-        // ============================================
-        
-        const PDF = {
-            async generate(data) {
-                const { jsPDF } = window.jspdf;
-                const doc = new jsPDF();
-                
-                let y = 20;
-                
-                // Cabeçalho
-                doc.setFontSize(18);
-                doc.setFont(undefined, 'bold');
-                doc.text('SOLICITAÇÃO DE INSTALAÇÃO', 105, y, { align: 'center' });
-                y += 10;
-                
-                doc.setFontSize(10);
-                doc.setFont(undefined, 'normal');
-                doc.text(`ID: ${Date.now()} | Data: ${new Date().toLocaleString('pt-BR')}`, 105, y, { align: 'center' });
-                y += 15;
-                
-                // Linha separadora
-                doc.setLineWidth(0.5);
-                doc.line(20, y, 190, y);
-                y += 10;
-                
-                // Informações do vendedor
-                doc.setFontSize(12);
-                doc.setFont(undefined, 'bold');
-                doc.text('VENDEDOR', 20, y);
-                y += 7;
-                doc.setFont(undefined, 'normal');
-                doc.setFontSize(10);
-                doc.text(`Nome: ${data.vendedor}`, 20, y);
-                y += 5;
-                const vendedor = db.pessoas.find(p => p.nome === data.vendedor);
-                if (vendedor) {
-                    doc.text(`Email: ${vendedor.email}`, 20, y);
-                    y += 5;
-                    const roleLabels = { 'vendedor': 'Vendedor', 'gerente': 'Gerente', 'tecnico': 'Técnico' };
-                    doc.text(`Função: ${roleLabels[vendedor.role]}`, 20, y);
-                }
-                y += 10;
-                
-                // Cliente
-                doc.setFontSize(12);
-                doc.setFont(undefined, 'bold');
-                doc.text('DADOS DO CLIENTE', 20, y);
-                y += 7;
-                doc.setFont(undefined, 'normal');
-                doc.setFontSize(10);
-                doc.text(`Cliente: ${data.cliente}`, 20, y);
-                y += 5;
-                doc.text(`Endereço: ${data.endereco || 'Não informado'}`, 20, y);
-                y += 5;
-                doc.text(`Data: ${data.dataInstalacao ? new Date(data.dataInstalacao + 'T00:00:00').toLocaleDateString('pt-BR') : 'Não definida'}`, 20, y);
-                y += 5;
-                doc.text(`Horário: ${data.horarioInstalacao || 'Não definido'}`, 20, y);
-                y += 10;
-                
-                // Informações técnicas
-                doc.setFontSize(12);
-                doc.setFont(undefined, 'bold');
-                doc.text('INFORMAÇÕES TÉCNICAS', 20, y);
-                y += 7;
-                doc.setFont(undefined, 'normal');
-                doc.setFontSize(10);
-                doc.text(`Sistema: ${data.tipoSistema}`, 20, y);
-                y += 5;
-                doc.text(`Banda: ${data.bandaFrequencia}`, 20, y);
-                y += 5;
-                doc.text(`Repetidoras: ${data.repetidoras?.length || 0}`, 20, y);
-                y += 7;
-                
-                // Repetidoras
-                if (data.repetidoras && data.repetidoras.length > 0) {
-                    data.repetidoras.forEach((rep, idx) => {
-                        if (y > 270) {
-                            doc.addPage();
-                            y = 20;
-                        }
-                        doc.text(`Repetidora ${rep.numero}:`, 25, y);
-                        y += 5;
-                        doc.text(`  - Modelo: ${rep.modelo}`, 25, y);
-                        y += 5;
-                        doc.text(`  - Condição: ${rep.condicao}`, 25, y);
-                        y += 5;
-                        doc.text(`  - Duplexador: ${rep.duplexador}`, 25, y);
-                        y += 7;
-                    });
-                }
-                
-                doc.text(`Frequência Licenciada: ${data.frequenciaLicenciada}`, 20, y);
-                y += 5;
-                doc.text(`Bateria: ${data.bateria}`, 20, y);
-                y += 5;
-                doc.text(`Rádios: ${data.radiosPortateis?.join(', ') || 'Não informado'}`, 20, y);
-                y += 5;
-                doc.text(`Canais PP: ${data.canaisPP || 'Não informado'}`, 20, y);
-                y += 10;
-                
-                // Observações
-                if (data.observacoes) {
-                    doc.setFontSize(12);
-                    doc.setFont(undefined, 'bold');
-                    doc.text('OBSERVAÇÕES', 20, y);
-                    y += 7;
-                    doc.setFont(undefined, 'normal');
-                    doc.setFontSize(10);
-                    const lines = doc.splitTextToSize(data.observacoes, 170);
-                    doc.text(lines, 20, y);
-                }
-                
-                // Salvar PDF
-                const filename = `solicitacao_${Date.now()}.pdf`;
-                doc.save(filename);
-                
-                return filename;
-            }
-        };
-
-        document.getElementById('btnExportarPDF').addEventListener('click', async function() {
-            const formData = AUTOSAVE.getFormData();
-            
-            // Coletar repetidoras
-            const quantidade = parseInt(document.getElementById('quantidadeRepetidoras').value) || 0;
-            formData.repetidoras = [];
-            for (let i = 1; i <= quantidade; i++) {
-                formData.repetidoras.push({
-                    numero: i,
-                    modelo: document.getElementById(`modeloRep${i}`)?.value || '',
-                    condicao: document.querySelector(`input[name="condicaoRep${i}"]:checked`)?.value || '',
-                    duplexador: document.querySelector(`input[name="duplexadorRep${i}"]:checked`)?.value || ''
-                });
-            }
-            
-            try {
-                const filename = await PDF.generate(formData);
-                alert(`PDF gerado com sucesso: ${filename}`);
-            } catch (error) {
-                console.error('Erro ao gerar PDF:', error);
-                alert('Erro ao gerar PDF. Verifique o console para mais detalhes.');
-            }
-        });
-
-        // ============================================
-        // BANCO DE DADOS LOCAL
+        // DATABASE & STORAGE
         // ============================================
         
         const db = {
-            pessoas: [],
+            users: [],
+            pendingRegistrations: [],
             clientes: [],
-            modelosRadios: [],
+            radiosModelos: [],
             solicitacoes: [],
             
             init() {
-                this.pessoas = this.get('pessoas') || this.getDefaultPessoas();
-                this.clientes = this.get('clientes') || [];
-                this.modelosRadios = this.get('modelosRadios') || [];
-                this.solicitacoes = this.get('solicitacoes') || [];
-            },
-            
-            getDefaultPessoas() {
-                // Migrar pessoas antigas para novos papéis
-                const pessoasAntigas = this.get('pessoas') || [];
-                return pessoasAntigas.map(p => {
-                    // Migração de papéis antigos para novos
-                    if (p.role === 'none') p.role = 'vendedor';
-                    if (p.role === 'approver') p.role = 'gerente';
-                    if (p.role === 'technical') p.role = 'tecnico';
-                    return p;
-                });
+                this.users = JSON.parse(localStorage.getItem('users') || '[]');
+                this.pendingRegistrations = JSON.parse(localStorage.getItem('pendingRegistrations') || '[]');
+                this.clientes = JSON.parse(localStorage.getItem('clientes') || '[]');
+                this.radiosModelos = JSON.parse(localStorage.getItem('radiosModelos') || '[]');
+                this.solicitacoes = JSON.parse(localStorage.getItem('solicitacoes') || '[]');
+                
+                // Initialize admin if not exists
+                if (!this.users.find(u => u.email === 'eduardo.correa.goes@gmail.com')) {
+                    this.users.push({
+                        email: 'eduardo.correa.goes@gmail.com',
+                        password: '123456',
+                        name: 'Eduardo Corrêa',
+                        role: 'administrador',
+                        approved: true
+                    });
+                    this.save('users', this.users);
+                }
+
+                // Initialize default radio models if empty
+                if (this.radiosModelos.length === 0) {
+                    this.radiosModelos = [
+                        'Motorola EP450',
+                        'Motorola DEP450',
+                        'Hytera PD405',
+                        'Kenwood TK-3402',
+                        'Baofeng UV-5R'
+                    ];
+                    this.save('radiosModelos', this.radiosModelos);
+                }
             },
             
             save(key, data) {
-                localStorage.setItem(`db_${key}`, JSON.stringify(data));
+                localStorage.setItem(key, JSON.stringify(data));
                 this[key] = data;
-            },
-            
-            get(key) {
-                const data = localStorage.getItem(`db_${key}`);
-                return data ? JSON.parse(data) : null;
             }
         };
 
         // ============================================
-        // GESTÃO DE PESSOAS
+        // AUTHENTICATION
         // ============================================
         
-        function renderPessoas() {
-            const lista = document.getElementById('listaPessoas');
-            const select = document.getElementById('vendedor');
+        let currentUser = null;
+
+        function switchTab(tab) {
+            document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
             
-            const roleLabels = {
+            if (tab === 'login') {
+                document.querySelectorAll('.login-tab')[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.querySelectorAll('.login-tab')[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+            
+            hideMessages();
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('loginError');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+            setTimeout(() => errorDiv.classList.remove('show'), 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('loginSuccess');
+            successDiv.textContent = message;
+            successDiv.classList.add('show');
+            setTimeout(() => successDiv.classList.remove('show'), 5000);
+        }
+
+        function hideMessages() {
+            document.getElementById('loginError').classList.remove('show');
+            document.getElementById('loginSuccess').classList.remove('show');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            hideMessages();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = db.users.find(u => u.email === email && u.password === password);
+            
+            if (!user) {
+                showError('Email ou senha incorretos');
+                return;
+            }
+            
+            if (!user.approved) {
+                showError('Sua conta ainda não foi aprovada pelo administrador');
+                return;
+            }
+            
+            currentUser = user;
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            loadApp();
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            hideMessages();
+            
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+            
+            if (password !== passwordConfirm) {
+                showError('As senhas não coincidem');
+                return;
+            }
+            
+            if (db.users.find(u => u.email === email)) {
+                showError('Este email já está cadastrado');
+                return;
+            }
+            
+            if (db.pendingRegistrations.find(r => r.email === email)) {
+                showError('Já existe uma solicitação pendente para este email');
+                return;
+            }
+            
+            db.pendingRegistrations.push({
+                email,
+                password,
+                requestedAt: new Date().toISOString()
+            });
+            db.save('pendingRegistrations', db.pendingRegistrations);
+            
+            showSuccess('Solicitação enviada! Aguarde a aprovação do administrador.');
+            
+            document.getElementById('registerEmail').value = '';
+            document.getElementById('registerPassword').value = '';
+            document.getElementById('registerPasswordConfirm').value = '';
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.remove('show');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function loadApp() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.add('show');
+            
+            // Update header
+            document.getElementById('headerEmail').textContent = currentUser.email;
+            document.getElementById('headerName').textContent = currentUser.name || 'Nome não definido';
+            document.getElementById('headerRole').textContent = getRoleLabel(currentUser.role);
+            
+            // Show admin controls if admin
+            if (currentUser.role === 'administrador') {
+                document.getElementById('adminControls').style.display = 'flex';
+                updatePendingBadge();
+            }
+            
+            // Set responsavel field
+            document.getElementById('responsavel').value = currentUser.name || currentUser.email;
+            
+            // Load data
+            loadClients();
+            loadRadioModels();
+            
+            // Set min date
+            document.getElementById('dataInstalacao').min = new Date().toISOString().split('T')[0];
+        }
+
+        function getRoleLabel(role) {
+            const labels = {
+                'administrador': 'Administrador',
                 'vendedor': 'Vendedor',
                 'gerente': 'Gerente',
                 'tecnico': 'Técnico'
             };
+            return labels[role] || role;
+        }
+
+        // ============================================
+        // PENDING REQUESTS MANAGEMENT
+        // ============================================
+        
+        function updatePendingBadge() {
+            const count = db.pendingRegistrations.length;
+            const badge = document.getElementById('pendingBadge');
+            const btn = badge.parentElement;
             
-            lista.innerHTML = db.pessoas.map((pessoa, index) => `
-                <div class="item">
-                    <div class="item-info">
-                        <div class="item-nome">${pessoa.nome}</div>
-                        <div class="item-detalhes">
-                            ${pessoa.email}
-                            <span class="badge badge-${pessoa.role}">${roleLabels[pessoa.role]}</span>
-                        </div>
-                    </div>
-                    <div class="item-actions">
-                        <button onclick="deletarPessoa(${index})" class="btn-small btn-danger">Excluir</button>
+            if (count > 0) {
+                badge.textContent = `📬 Solicitações Pendentes (${count})`;
+                btn.classList.add('has-pending');
+            } else {
+                badge.textContent = '📬 Solicitações Pendentes';
+                btn.classList.remove('has-pending');
+            }
+        }
+
+        function openPendingRequests() {
+            renderPendingRequests();
+            openModal('modalPendingRequests');
+        }
+
+        function renderPendingRequests() {
+            const container = document.getElementById('pendingRequestsList');
+            
+            if (db.pendingRegistrations.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">Nenhuma solicitação pendente</p>';
+                return;
+            }
+            
+            container.innerHTML = db.pendingRegistrations.map((req, index) => `
+                <div class="card">
+                    <h3>${req.email}</h3>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 15px;">
+                        Solicitado em: ${new Date(req.requestedAt).toLocaleString('pt-BR')}
+                    </p>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-success" onclick="approveRegistration(${index})">✅ Aprovar</button>
+                        <button class="btn-danger" onclick="rejectRegistration(${index})">❌ Rejeitar</button>
                     </div>
                 </div>
             `).join('');
-            
-            // Atualizar select de vendedores (apenas vendedores e gerentes)
-            select.innerHTML = '<option value="">Selecione...</option>' + 
-                db.pessoas
-                    .filter(p => p.role === 'vendedor' || p.role === 'gerente')
-                    .map(p => `<option value="${p.nome}">${p.nome}</option>`)
-                    .join('');
         }
 
-        document.getElementById('btnAdicionarPessoa').addEventListener('click', function() {
-            const nome = document.getElementById('novaPessoaNome').value.trim();
-            const email = document.getElementById('novaPessoaEmail').value.trim();
-            const role = document.getElementById('novaPessoaRole').value;
+        function approveRegistration(index) {
+            const req = db.pendingRegistrations[index];
             
-            if (!nome || !email || !role) {
-                alert('Preencha todos os campos!');
+            const name = prompt('Digite o nome do colaborador:');
+            if (!name) return;
+            
+            const role = prompt('Digite o cargo (vendedor, gerente ou tecnico):');
+            if (!role || !['vendedor', 'gerente', 'tecnico'].includes(role.toLowerCase())) {
+                alert('Cargo inválido! Use: vendedor, gerente ou tecnico');
                 return;
             }
             
-            if (db.pessoas.some(p => p.email === email)) {
-                alert('Email já cadastrado!');
-                return;
-            }
+            db.users.push({
+                email: req.email,
+                password: req.password,
+                name: name,
+                role: role.toLowerCase(),
+                approved: true,
+                approvedAt: new Date().toISOString(),
+                approvedBy: currentUser.email
+            });
             
-            const pessoa = { nome, email, role };
-            db.pessoas.push(pessoa);
-            db.save('pessoas', db.pessoas);
+            db.pendingRegistrations.splice(index, 1);
+            db.save('users', db.users);
+            db.save('pendingRegistrations', db.pendingRegistrations);
             
-            // Registrar auditoria
-            AUDIT.log('pessoa', email, 'criacao', null, JSON.stringify(pessoa));
+            alert(`Usuário ${name} aprovado como ${getRoleLabel(role.toLowerCase())}!`);
             
-            renderPessoas();
-            
-            document.getElementById('novaPessoaNome').value = '';
-            document.getElementById('novaPessoaEmail').value = '';
-            document.getElementById('novaPessoaRole').value = '';
-        });
+            renderPendingRequests();
+            updatePendingBadge();
+        }
 
-        function deletarPessoa(index) {
-            const pessoa = db.pessoas[index];
-            if (confirm(`Excluir "${pessoa.nome}"?`)) {
-                // Registrar auditoria
-                AUDIT.log('pessoa', pessoa.email, 'exclusao', JSON.stringify(pessoa), null);
-                
-                db.pessoas.splice(index, 1);
-                db.save('pessoas', db.pessoas);
-                renderPessoas();
-            }
+        function rejectRegistration(index) {
+            if (!confirm('Tem certeza que deseja rejeitar esta solicitação?')) return;
+            
+            db.pendingRegistrations.splice(index, 1);
+            db.save('pendingRegistrations', db.pendingRegistrations);
+            
+            renderPendingRequests();
+            updatePendingBadge();
         }
 
         // ============================================
-        // GESTÃO DE CLIENTES
+        // USER MANAGEMENT
         // ============================================
         
-        function renderClientes() {
-            const lista = document.getElementById('listaClientes');
+        function openManageUsers() {
+            renderUsers();
+            openModal('modalManageUsers');
+        }
+
+        function renderUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            const users = db.users.filter(u => u.role !== 'administrador');
+            
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 40px; color: #666;">Nenhum colaborador cadastrado</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.email}</td>
+                    <td>${user.name}</td>
+                    <td>${getRoleLabel(user.role)}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-secondary btn-small" onclick='editUser(${JSON.stringify(user).replace(/'/g, "&apos;")})'>✏️ Editar</button>
+                            <button class="btn-danger btn-small" onclick='deleteUser("${user.email}")'>🗑️ Excluir</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function editUser(user) {
+            document.getElementById('editUserEmail').value = user.email;
+            document.getElementById('editUserName').value = user.name;
+            document.getElementById('editUserRole').value = user.role;
+            document.getElementById('editUserPassword').value = '';
+            openModal('modalEditUser');
+        }
+
+        function deleteUser(email) {
+            if (!confirm(`Tem certeza que deseja excluir o usuário ${email}?`)) return;
+            
+            db.users = db.users.filter(u => u.email !== email);
+            db.save('users', db.users);
+            renderUsers();
+        }
+
+        document.getElementById('editUserForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('editUserEmail').value;
+            const name = document.getElementById('editUserName').value;
+            const role = document.getElementById('editUserRole').value;
+            const password = document.getElementById('editUserPassword').value;
+            
+            const userIndex = db.users.findIndex(u => u.email === email);
+            if (userIndex === -1) return;
+            
+            db.users[userIndex].name = name;
+            db.users[userIndex].role = role;
+            if (password) {
+                db.users[userIndex].password = password;
+            }
+            
+            db.save('users', db.users);
+            
+            alert('Colaborador atualizado com sucesso!');
+            closeModal('modalEditUser');
+            renderUsers();
+        });
+
+        // ============================================
+        // CLIENT MANAGEMENT
+        // ============================================
+        
+        let editingClientIndex = null;
+
+        function openClientManager() {
+            renderClients();
+            openModal('modalClientes');
+        }
+
+        function loadClients() {
             const select = document.getElementById('cliente');
-            
-            lista.innerHTML = db.clientes.map((cliente, index) => `
-                <div class="item">
-                    <div class="item-info">
-                        <div class="item-nome">${cliente}</div>
-                    </div>
-                    <div class="item-actions">
-                        <button onclick="deletarCliente(${index})" class="btn-small btn-danger">Excluir</button>
-                    </div>
-                </div>
-            `).join('');
-            
-            select.innerHTML = '<option value="">Selecione...</option>' + 
-                db.clientes.map(c => `<option value="${c}">${c}</option>`).join('');
+            select.innerHTML = '<option value="">Selecione...</option>';
+            db.clientes.forEach((cliente, index) => {
+                select.innerHTML += `<option value="${index}">${cliente.nome}</option>`;
+            });
         }
 
-        document.getElementById('btnAdicionarCliente').addEventListener('click', function() {
-            const nome = document.getElementById('novoCliente').value.trim();
+        function renderClients() {
+            const tbody = document.getElementById('clientsTableBody');
             
-            if (!nome) {
-                alert('Digite o nome do cliente!');
+            if (db.clientes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 40px; color: #666;">Nenhum cliente cadastrado</td></tr>';
                 return;
             }
             
-            const padronizado = padronizarNome(nome);
-            const similar = encontrarSimilar(padronizado, db.clientes);
+            tbody.innerHTML = db.clientes.map((cliente, index) => `
+                <tr>
+                    <td>${cliente.nome}</td>
+                    <td>${cliente.contatos ? cliente.contatos.length : 0} contato(s)</td>
+                    <td>${cliente.enderecos ? cliente.enderecos.length : 0} endereço(s)</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-secondary btn-small" onclick="editClient(${index})">✏️ Editar</button>
+                            <button class="btn-danger btn-small" onclick="deleteClient(${index})">🗑️ Excluir</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openAddClient() {
+            editingClientIndex = null;
+            document.getElementById('clientFormTitle').textContent = '➕ Adicionar Cliente';
+            document.getElementById('clientEditIndex').value = '';
+            document.getElementById('clientName').value = '';
+            document.getElementById('contactsList').innerHTML = '';
+            document.getElementById('addressesList').innerHTML = '';
+            addContact(); // Add one default contact
+            addAddress(); // Add one default address
+            openModal('modalClientForm');
+        }
+
+        function editClient(index) {
+            editingClientIndex = index;
+            const cliente = db.clientes[index];
             
-            if (similar) {
-                if (similar.type === 'identical') {
-                    alert('Este cliente já existe!');
-                    return;
-                }
-                
-                showSimilarityModal(
-                    'Cliente Similar',
-                    `Já existe "${similar.item}". É o mesmo cliente?`,
-                    () => {
-                        document.getElementById('cliente').value = similar.item;
-                        document.getElementById('modalClientes').classList.remove('show');
-                        document.getElementById('modalSimilaridade').classList.remove('show');
-                    },
-                    () => {
-                        adicionarClienteNovo(padronizado);
-                    },
-                    () => {
-                        const index = db.clientes.indexOf(similar.item);
-                        AUDIT.log('cliente', similar.item, 'nome', similar.item, padronizado);
-                        db.clientes[index] = padronizado;
-                        db.save('clientes', db.clientes);
-                        renderClientes();
-                        document.getElementById('novoCliente').value = '';
-                        document.getElementById('modalSimilaridade').classList.remove('show');
-                    }
-                );
+            document.getElementById('clientFormTitle').textContent = '✏️ Editar Cliente';
+            document.getElementById('clientEditIndex').value = index;
+            document.getElementById('clientName').value = cliente.nome;
+            
+            // Render contacts
+            const contactsList = document.getElementById('contactsList');
+            contactsList.innerHTML = '';
+            if (cliente.contatos && cliente.contatos.length > 0) {
+                cliente.contatos.forEach(contato => {
+                    addContact(contato.nome, contato.telefone);
+                });
             } else {
-                adicionarClienteNovo(padronizado);
+                addContact();
+            }
+            
+            // Render addresses
+            const addressesList = document.getElementById('addressesList');
+            addressesList.innerHTML = '';
+            if (cliente.enderecos && cliente.enderecos.length > 0) {
+                cliente.enderecos.forEach(endereco => {
+                    addAddress(endereco.nome, endereco.endereco);
+                });
+            } else {
+                addAddress();
+            }
+            
+            openModal('modalClientForm');
+        }
+
+        function deleteClient(index) {
+            if (!confirm('Tem certeza que deseja excluir este cliente?')) return;
+            
+            db.clientes.splice(index, 1);
+            db.save('clientes', db.clientes);
+            renderClients();
+            loadClients();
+        }
+
+        function addContact(nome = '', telefone = '') {
+            const contactsList = document.getElementById('contactsList');
+            const contactId = Date.now() + Math.random();
+            
+            const div = document.createElement('div');
+            div.className = 'contact-item';
+            div.innerHTML = `
+                <button type="button" class="remove-item-btn" onclick="this.parentElement.remove()">×</button>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                    <div>
+                        <label style="font-size: 12px; margin-bottom: 4px;">Nome do Contato</label>
+                        <input type="text" class="contact-name" value="${nome}" placeholder="Ex: João Silva">
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; margin-bottom: 4px;">Telefone</label>
+                        <input type="tel" class="contact-phone" value="${telefone}" placeholder="Ex: (85) 98765-4321">
+                    </div>
+                </div>
+            `;
+            contactsList.appendChild(div);
+        }
+
+        function addAddress(nome = '', endereco = '') {
+            const addressesList = document.getElementById('addressesList');
+            const addressId = Date.now() + Math.random();
+            
+            const div = document.createElement('div');
+            div.className = 'address-item';
+            div.innerHTML = `
+                <button type="button" class="remove-item-btn" onclick="this.parentElement.remove()">×</button>
+                <div style="margin-bottom: 10px;">
+                    <label style="font-size: 12px; margin-bottom: 4px;">Nome do Endereço</label>
+                    <input type="text" class="address-name" value="${nome}" placeholder="Ex: Sede, Filial Centro, etc.">
+                </div>
+                <div>
+                    <label style="font-size: 12px; margin-bottom: 4px;">Endereço Completo</label>
+                    <input type="text" class="address-full" value="${endereco}" placeholder="Ex: Rua X, 123 - Bairro - Cidade/UF">
+                </div>
+            `;
+            addressesList.appendChild(div);
+        }
+
+        document.getElementById('clientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('clientName').value;
+            
+            // Collect contacts
+            const contatos = [];
+            document.querySelectorAll('.contact-item').forEach(item => {
+                const nomeContato = item.querySelector('.contact-name').value.trim();
+                const telefone = item.querySelector('.contact-phone').value.trim();
+                if (nomeContato || telefone) {
+                    contatos.push({ nome: nomeContato, telefone });
+                }
+            });
+            
+            // Collect addresses
+            const enderecos = [];
+            document.querySelectorAll('.address-item').forEach(item => {
+                const nomeEndereco = item.querySelector('.address-name').value.trim();
+                const endereco = item.querySelector('.address-full').value.trim();
+                if (nomeEndereco || endereco) {
+                    enderecos.push({ nome: nomeEndereco, endereco });
+                }
+            });
+            
+            const cliente = { nome, contatos, enderecos };
+            
+            if (editingClientIndex !== null) {
+                db.clientes[editingClientIndex] = cliente;
+            } else {
+                db.clientes.push(cliente);
+            }
+            
+            db.save('clientes', db.clientes);
+            
+            alert('Cliente salvo com sucesso!');
+            closeModal('modalClientForm');
+            renderClients();
+            loadClients();
+        });
+
+        // Handle client selection - show addresses
+        document.getElementById('cliente').addEventListener('change', function() {
+            const select = document.getElementById('endereco');
+            const clienteIndex = this.value;
+            
+            if (!clienteIndex) {
+                select.innerHTML = '<option value="">Selecione um cliente primeiro</option>';
+                select.disabled = true;
+                return;
+            }
+            
+            const cliente = db.clientes[clienteIndex];
+            select.disabled = false;
+            select.innerHTML = '<option value="">Selecione...</option>';
+            
+            if (cliente.enderecos && cliente.enderecos.length > 0) {
+                cliente.enderecos.forEach((end, index) => {
+                    const label = end.nome ? `${end.nome} - ${end.endereco}` : end.endereco;
+                    select.innerHTML += `<option value="${index}">${label}</option>`;
+                });
+            } else {
+                select.innerHTML += '<option value="novo">+ Adicionar novo endereço</option>';
             }
         });
 
-        function adicionarClienteNovo(nome) {
-            db.clientes.push(nome);
-            db.save('clientes', db.clientes);
-            AUDIT.log('cliente', nome, 'criacao', null, nome);
-            renderClientes();
-            document.getElementById('novoCliente').value = '';
-            document.getElementById('modalSimilaridade').classList.remove('show');
-        }
-
-        function deletarCliente(index) {
-            const cliente = db.clientes[index];
-            if (confirm(`Excluir "${cliente}"?`)) {
-                AUDIT.log('cliente', cliente, 'exclusao', cliente, null);
-                db.clientes.splice(index, 1);
-                db.save('clientes', db.clientes);
-                renderClientes();
-            }
-        }
-
         // ============================================
-        // GESTÃO DE RÁDIOS
+        // RADIO MODELS MANAGEMENT
         // ============================================
         
-        const radiosSelected = new Set();
+        let selectedRadios = new Set();
 
-        function renderRadios() {
-            const grid = document.getElementById('radiosGrid');
-            
-            grid.innerHTML = db.modelosRadios.map((modelo, index) => {
-                const isSelected = radiosSelected.has(modelo);
-                return `
-                    <div class="radio-card ${isSelected ? 'selected' : ''}" onclick="toggleRadio('${modelo}')">
-                        <div class="radio-card-header">
-                            <div class="radio-modelo">${modelo}</div>
-                            <div class="checkmark ${isSelected ? 'checked' : ''}"></div>
-                        </div>
-                        <button onclick="event.stopPropagation(); deletarRadio(${index})" 
-                                class="btn-small btn-danger" style="margin-top: 8px; width: 100%;">
-                            Excluir
-                        </button>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function toggleRadio(modelo) {
-            if (radiosSelected.has(modelo)) {
-                radiosSelected.delete(modelo);
+        function openRadiosManager() {
+            const list = document.getElementById('radiosCheckboxList');
+            if (list.style.display === 'none') {
+                list.style.display = 'block';
+                renderRadioCheckboxes();
             } else {
-                radiosSelected.add(modelo);
-            }
-            renderRadios();
-            renderRadiosSelected();
-        }
-
-        function renderRadiosSelected() {
-            const container = document.getElementById('radiosSelectedList');
-            
-            if (radiosSelected.size === 0) {
-                container.innerHTML = '<span style="color: #999; font-size: 13px;">Nenhum rádio selecionado</span>';
-            } else {
-                container.innerHTML = Array.from(radiosSelected).map(radio => `
-                    <div class="selected-radio-chip">
-                        ${radio}
-                        <span class="remove" onclick="toggleRadio('${radio}')">×</span>
-                    </div>
-                `).join('');
+                list.style.display = 'none';
             }
         }
 
-        document.getElementById('btnAdicionarRadio').addEventListener('click', function() {
-            const modelo = document.getElementById('novoRadio').value.trim();
+        function loadRadioModels() {
+            renderRadioCheckboxes();
+        }
+
+        function renderRadioCheckboxes() {
+            const container = document.getElementById('radiosCheckboxList');
+            
+            if (db.radiosModelos.length === 0) {
+                container.innerHTML = '<p style="padding: 10px; text-align: center; color: #666;">Nenhum modelo cadastrado</p>';
+                return;
+            }
+            
+            container.innerHTML = db.radiosModelos.map((modelo, index) => `
+                <div class="checkbox-item">
+                    <input type="checkbox" id="radio_${index}" value="${modelo}" 
+                        ${selectedRadios.has(modelo) ? 'checked' : ''}
+                        onchange="toggleRadioSelection('${modelo}')">
+                    <label for="radio_${index}">${modelo}</label>
+                </div>
+            `).join('');
+            
+            container.innerHTML += `
+                <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #e0e0e0;">
+                    <button type="button" class="btn-secondary btn-small" onclick="openModal('modalRadios')" style="width: 100%;">
+                        ⚙️ Gerenciar Modelos
+                    </button>
+                </div>
+            `;
+        }
+
+        function toggleRadioSelection(modelo) {
+            if (selectedRadios.has(modelo)) {
+                selectedRadios.delete(modelo);
+            } else {
+                selectedRadios.add(modelo);
+            }
+            updateRadiosDisplay();
+        }
+
+        function updateRadiosDisplay() {
+            const display = document.getElementById('radiosPortateisDisplay');
+            display.value = Array.from(selectedRadios).join(', ');
+        }
+
+        function renderRadiosTable() {
+            const tbody = document.getElementById('radiosTableBody');
+            
+            if (db.radiosModelos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="2" style="text-align: center; padding: 40px; color: #666;">Nenhum modelo cadastrado</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = db.radiosModelos.map((modelo, index) => `
+                <tr>
+                    <td>${modelo}</td>
+                    <td>
+                        <button class="btn-danger btn-small" onclick="deleteRadioModel(${index})">🗑️ Excluir</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function addRadioModel() {
+            const input = document.getElementById('newRadioModel');
+            const modelo = input.value.trim();
             
             if (!modelo) {
-                alert('Digite o modelo do rádio!');
+                alert('Digite o nome do modelo');
                 return;
             }
             
-            const padronizado = padronizarNome(modelo);
-            const similar = encontrarSimilar(padronizado, db.modelosRadios);
-            
-            if (similar) {
-                if (similar.type === 'identical') {
-                    alert('Este modelo já existe!');
-                    return;
-                }
-                
-                showSimilarityModal(
-                    'Rádio Similar',
-                    `Já existe "${similar.item}". É o mesmo modelo?`,
-                    () => {
-                        toggleRadio(similar.item);
-                        document.getElementById('modalRadios').classList.remove('show');
-                        document.getElementById('modalSimilaridade').classList.remove('show');
-                    },
-                    () => {
-                        adicionarRadioNovo(padronizado);
-                    },
-                    () => {
-                        const index = db.modelosRadios.indexOf(similar.item);
-                        AUDIT.log('radio', similar.item, 'nome', similar.item, padronizado);
-                        db.modelosRadios[index] = padronizado;
-                        db.save('modelosRadios', db.modelosRadios);
-                        renderRadios();
-                        document.getElementById('novoRadio').value = '';
-                        document.getElementById('modalSimilaridade').classList.remove('show');
-                    }
-                );
-            } else {
-                adicionarRadioNovo(padronizado);
+            if (db.radiosModelos.includes(modelo)) {
+                alert('Este modelo já está cadastrado');
+                return;
             }
-        });
-
-        function adicionarRadioNovo(modelo) {
-            db.modelosRadios.push(modelo);
-            db.save('modelosRadios', db.modelosRadios);
-            AUDIT.log('radio', modelo, 'criacao', null, modelo);
-            renderRadios();
-            document.getElementById('novoRadio').value = '';
-            document.getElementById('modalSimilaridade').classList.remove('show');
+            
+            db.radiosModelos.push(modelo);
+            db.save('radiosModelos', db.radiosModelos);
+            
+            input.value = '';
+            renderRadiosTable();
+            renderRadioCheckboxes();
         }
 
-        function deletarRadio(index) {
-            const modelo = db.modelosRadios[index];
-            if (confirm(`Excluir "${modelo}"?`)) {
-                AUDIT.log('radio', modelo, 'exclusao', modelo, null);
-                radiosSelected.delete(modelo);
-                db.modelosRadios.splice(index, 1);
-                db.save('modelosRadios', db.modelosRadios);
-                renderRadios();
-            }
+        function deleteRadioModel(index) {
+            const modelo = db.radiosModelos[index];
+            if (!confirm(`Tem certeza que deseja excluir o modelo ${modelo}?`)) return;
+            
+            db.radiosModelos.splice(index, 1);
+            selectedRadios.delete(modelo);
+            
+            db.save('radiosModelos', db.radiosModelos);
+            
+            renderRadiosTable();
+            renderRadioCheckboxes();
+            updateRadiosDisplay();
         }
 
         // ============================================
-        // UTILIDADES
+        // REPETIDORAS
         // ============================================
         
-        function padronizarNome(nome) {
-            return nome
-                .trim()
-                .split(/\s+/)
-                .map(palavra => palavra.charAt(0).toUpperCase() + palavra.slice(1).toLowerCase())
-                .join(' ');
-        }
-
-        function calcularSimilaridade(str1, str2) {
-            const s1 = str1.toLowerCase();
-            const s2 = str2.toLowerCase();
-            
-            if (s1 === s2) return 1;
-            
-            const len1 = s1.length;
-            const len2 = s2.length;
-            const maxLen = Math.max(len1, len2);
-            
-            if (maxLen === 0) return 1;
-            
-            let matches = 0;
-            const range = Math.floor(Math.max(len1, len2) / 2) - 1;
-            const s1Matches = new Array(len1);
-            const s2Matches = new Array(len2);
-            
-            for (let i = 0; i < len1; i++) {
-                const start = Math.max(0, i - range);
-                const end = Math.min(i + range + 1, len2);
-                
-                for (let j = start; j < end; j++) {
-                    if (s2Matches[j] || s1[i] !== s2[j]) continue;
-                    s1Matches[i] = true;
-                    s2Matches[j] = true;
-                    matches++;
-                    break;
-                }
-            }
-            
-            if (matches === 0) return 0;
-            
-            let transpositions = 0;
-            let k = 0;
-            
-            for (let i = 0; i < len1; i++) {
-                if (!s1Matches[i]) continue;
-                while (!s2Matches[k]) k++;
-                if (s1[i] !== s2[k]) transpositions++;
-                k++;
-            }
-            
-            return ((matches / len1) + (matches / len2) + ((matches - transpositions / 2) / matches)) / 3;
-        }
-
-        function encontrarSimilar(novo, lista) {
-            for (const item of lista) {
-                if (item.toLowerCase() === novo.toLowerCase()) {
-                    return { item, type: 'identical' };
-                }
-                
-                const similaridade = calcularSimilaridade(novo, item);
-                if (similaridade > 0.7) {
-                    return { item, type: 'similar', score: similaridade };
-                }
-            }
-            return null;
-        }
-
-        // ============================================
-        // MODAL SIMILARIDADE
-        // ============================================
-        
-        function showSimilarityModal(titulo, texto, onUseExisting, onAddNew, onUpdateName = null) {
-            document.getElementById('similaridadeTitulo').textContent = titulo;
-            document.getElementById('similaridadeTexto').textContent = texto;
-            
-            const btnAtualizar = document.getElementById('btnAtualizarNome');
-            if (onUpdateName) {
-                btnAtualizar.style.display = 'block';
-                btnAtualizar.onclick = onUpdateName;
-            } else {
-                btnAtualizar.style.display = 'none';
-            }
-            
-            document.getElementById('btnUsarExistente').onclick = onUseExisting;
-            document.getElementById('btnAdicionarNovo').onclick = onAddNew;
-            
-            document.getElementById('modalSimilaridade').classList.add('show');
-        }
-
-        // ============================================
-        // REPETIDORAS DINÂMICAS
-        // ============================================
-        
-        document.getElementById('quantidadeRepetidoras').addEventListener('input', function() {
+        document.getElementById('quantidadeRepetidoras').addEventListener('change', function() {
             const quantidade = parseInt(this.value) || 0;
             const container = document.getElementById('repetidorasContainer');
-            
             container.innerHTML = '';
             
             for (let i = 1; i <= quantidade; i++) {
                 const card = document.createElement('div');
-                card.className = 'repetidora-card';
+                card.className = 'card';
                 card.innerHTML = `
-                    <div class="repetidora-header">
-                        <span class="repetidora-numero">Repetidora ${i}</span>
-                    </div>
+                    <h3>Repetidora ${i}</h3>
                     
                     <div class="form-group">
-                        <label for="modeloRep${i}">Modelo *</label>
-                        <input type="text" id="modeloRep${i}" name="modeloRep${i}" 
-                               placeholder="Ex: Motorola DR3000" required>
+                        <label>Modelo *</label>
+                        <div class="field-with-unknown">
+                            <input type="text" id="modeloRep${i}" required placeholder="Ex: Motorola XPR8300">
+                            <button type="button" class="unknown-btn" onclick="toggleUnknown(this, 'modeloRep${i}')">Não sei</button>
+                        </div>
                     </div>
                     
                     <div class="form-group">
@@ -1757,39 +1902,27 @@
         });
 
         // ============================================
-        // GESTÃO DE MODALS
+        // UNKNOWN FIELDS
         // ============================================
         
-        document.getElementById('btnGerenciarPessoas').addEventListener('click', () => {
-            renderPessoas();
-            document.getElementById('modalPessoas').classList.add('show');
-        });
-
-        document.getElementById('btnEditarClientes').addEventListener('click', () => {
-            renderClientes();
-            document.getElementById('modalClientes').classList.add('show');
-        });
-
-        document.getElementById('btnGerenciarRadios').addEventListener('click', () => {
-            renderRadios();
-            document.getElementById('modalRadios').classList.add('show');
-        });
-
-        document.querySelectorAll('.close').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const modalId = this.getAttribute('data-modal');
-                document.getElementById(modalId).classList.remove('show');
-            });
-        });
-
-        window.addEventListener('click', function(e) {
-            if (e.target.classList.contains('modal')) {
-                e.target.classList.remove('show');
+        function toggleUnknown(btn, fieldId) {
+            const field = document.getElementById(fieldId);
+            
+            if (btn.classList.contains('active')) {
+                btn.classList.remove('active');
+                field.disabled = false;
+                field.value = '';
+                field.removeAttribute('data-unknown');
+            } else {
+                btn.classList.add('active');
+                field.disabled = true;
+                field.value = 'Não definido';
+                field.setAttribute('data-unknown', 'true');
             }
-        });
+        }
 
         // ============================================
-        // VERIFICAÇÃO DE TEMPO
+        // DATE WARNING
         // ============================================
         
         document.getElementById('dataInstalacao').addEventListener('change', function() {
@@ -1812,165 +1945,128 @@
         });
 
         // ============================================
-        // SUBMIT DO FORMULÁRIO
+        // FORM SUBMISSION
         // ============================================
         
         document.getElementById('installationForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
-            // Verificar permissões
-            if (!AUTH.can('create') && !AUTH.can('edit_own')) {
-                alert('Você não tem permissão para enviar solicitações.');
-                return;
+            // Collect form data
+            const formData = {
+                id: Date.now(),
+                responsavel: document.getElementById('responsavel').value,
+                criadoPor: currentUser.email,
+                criadoEm: new Date().toISOString(),
+                
+                // Cliente
+                clienteIndex: document.getElementById('cliente').value,
+                clienteNome: db.clientes[document.getElementById('cliente').value]?.nome || '',
+                enderecoIndex: document.getElementById('endereco').value,
+                enderecoCompleto: '',
+                
+                // Data e hora
+                dataInstalacao: document.getElementById('dataInstalacao').value,
+                horarioInstalacao: document.getElementById('horarioInstalacao').value,
+                
+                // Técnico
+                tipoSistema: document.getElementById('tipoSistema').value,
+                bandaFrequencia: document.getElementById('bandaFrequencia').value,
+                frequenciaLicenciada: document.getElementById('frequenciaLicenciada').value,
+                bateria: document.getElementById('bateria').value,
+                
+                // Repetidoras
+                quantidadeRepetidoras: parseInt(document.getElementById('quantidadeRepetidoras').value) || 0,
+                repetidoras: [],
+                
+                // Rádios
+                radiosPortateis: Array.from(selectedRadios),
+                canaisPP: document.getElementById('canaisPP').value,
+                
+                // Observações
+                observacoes: document.getElementById('observacoes').value
+            };
+            
+            // Get address
+            if (formData.clienteIndex && formData.enderecoIndex) {
+                const cliente = db.clientes[formData.clienteIndex];
+                const endereco = cliente.enderecos[formData.enderecoIndex];
+                formData.enderecoCompleto = endereco.nome ? `${endereco.nome} - ${endereco.endereco}` : endereco.endereco;
             }
             
-            // Coletar dados do formulário
-            const formData = new FormData(e.target);
-            const data = {};
-            
-            for (let [key, value] of formData.entries()) {
-                data[key] = value;
-            }
-
-            // Adicionar rádios selecionados
-            data.radiosPortateis = Array.from(radiosSelected);
-
-            // Coletar dados das repetidoras
-            const quantidade = parseInt(document.getElementById('quantidadeRepetidoras').value) || 0;
-            data.repetidoras = [];
-            for (let i = 1; i <= quantidade; i++) {
-                data.repetidoras.push({
+            // Collect repetidoras
+            for (let i = 1; i <= formData.quantidadeRepetidoras; i++) {
+                formData.repetidoras.push({
                     numero: i,
                     modelo: document.getElementById(`modeloRep${i}`).value,
                     condicao: document.querySelector(`input[name="condicaoRep${i}"]:checked`)?.value,
                     duplexador: document.querySelector(`input[name="duplexadorRep${i}"]:checked`)?.value
                 });
             }
-
-            // Adicionar metadados
-            data.id = Date.now();
-            data.criadoPor = AUTH.currentUser.email;
-            data.criadoEm = new Date().toISOString();
-            data.status = 'pendente';
-
-            // Salvar solicitação
-            db.solicitacoes.push(data);
+            
+            // Save
+            db.solicitacoes.push(formData);
             db.save('solicitacoes', db.solicitacoes);
-
-            // Registrar auditoria
-            AUDIT.log('solicitacao', data.id, 'criacao', null, JSON.stringify(data));
-
-            // Buscar pessoas para enviar emails
-            const gerentes = db.pessoas.filter(p => p.role === 'gerente');
-            const tecnicos = db.pessoas.filter(p => p.role === 'tecnico');
-
-            if (gerentes.length === 0) {
-                alert('Nenhum gerente cadastrado! Adicione pelo menos uma pessoa com função "Gerente".');
-                return;
-            }
-
-            // Criar corpo do email
-            const emailBody = criarEmailAprovacao(data, gerentes, tecnicos);
             
-            // Enviar email (simulado - em produção usar backend)
-            console.log('Email para gerentes:', emailBody);
-            console.log('Dados completos:', data);
+            // Send email (simulated)
+            const gerentes = db.users.filter(u => u.role === 'gerente');
+            const admins = db.users.filter(u => u.role === 'administrador');
+            const recipients = [...gerentes, ...admins];
             
-            alert(`Solicitação #${data.id} enviada para aprovação!\n\nGerentes: ${gerentes.map(a => a.nome).join(', ')}\n\nEm produção, um email seria enviado automaticamente via Google Apps Script.`);
+            console.log('=== EMAIL DE SOLICITAÇÃO ===');
+            console.log('Para:', recipients.map(r => r.email).join(', '));
+            console.log('Dados:', formData);
             
-            // Limpar rascunho
-            AUTOSAVE.clear();
+            alert(`✅ Solicitação #${formData.id} enviada com sucesso!\n\nUm email será enviado para:\n${recipients.map(r => r.name || r.email).join('\n')}`);
             
-            // Resetar formulário
-            e.target.reset();
-            radiosSelected.clear();
-            renderRadiosSelected();
+            // Reset form
+            this.reset();
+            selectedRadios.clear();
+            updateRadiosDisplay();
             document.getElementById('repetidorasContainer').innerHTML = '';
+            document.getElementById('radiosCheckboxList').style.display = 'none';
         });
 
-        function criarEmailAprovacao(data, gerentes, tecnicos) {
-            const vendedor = db.pessoas.find(p => p.nome === data.vendedor);
-            
-            const roleLabels = {
-                'vendedor': 'Vendedor',
-                'gerente': 'Gerente',
-                'tecnico': 'Técnico'
-            };
-            
-            let email = `
-SOLICITAÇÃO DE INSTALAÇÃO - AGUARDANDO APROVAÇÃO
-
-ID DA SOLICITAÇÃO: ${data.id}
-DATA/HORA: ${new Date(data.criadoEm).toLocaleString('pt-BR')}
-
-VENDEDOR: ${data.vendedor}
-${vendedor ? `EMAIL: ${vendedor.email}` : ''}
-${vendedor ? `FUNÇÃO: ${roleLabels[vendedor.role]}` : ''}
-
-${gerentes.length > 1 ? `GERENTES: ${gerentes.map(a => a.nome).join(', ')}` : ''}
-${tecnicos.length > 0 ? `EQUIPE TÉCNICA (será notificada após aprovação): ${tecnicos.map(t => t.nome).join(', ')}` : ''}
-
-═══════════════════════════════════════
-
-DADOS DO CLIENTE:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Cliente: ${data.cliente}
-Endereço: ${data.endereco || 'Não informado'}
-Data: ${data.dataInstalacao ? new Date(data.dataInstalacao + 'T00:00:00').toLocaleDateString('pt-BR') : 'Não definida'}
-Horário: ${data.horarioInstalacao || 'Não definido'}
-
-INFORMAÇÕES TÉCNICAS:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-• Sistema: ${data.tipoSistema}
-• Banda: ${data.bandaFrequencia}
-• Repetidoras: ${data.repetidoras.length}
-
-${data.repetidoras.map(r => `
-  Repetidora ${r.numero}:
-  - Modelo: ${r.modelo}
-  - Condição: ${r.condicao}
-  - Duplexador: ${r.duplexador}
-`).join('')}
-
-• Frequência Licenciada: ${data.frequenciaLicenciada}
-• Bateria: ${data.bateria}
-• Rádios: ${data.radiosPortateis.join(', ') || 'Não informado'}
-• Canais PP: ${data.canaisPP || 'Não informado'}
-
-${data.observacoes ? `OBSERVAÇÕES:\n${data.observacoes}\n` : ''}
-═══════════════════════════════════════
-
-Para APROVAR, responda este email com "APROVADO"
-Para REJEITAR ou solicitar alterações, responda este email explicando o motivo.
-
----
-Este email foi gerado automaticamente pelo Sistema de Gestão de Instalações.
-            `.trim();
-
-            return email;
+        // ============================================
+        // MODAL HELPERS
+        // ============================================
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('show');
         }
 
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        document.querySelectorAll('.close').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const modalId = this.getAttribute('data-modal');
+                closeModal(modalId);
+            });
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('show');
+            }
+        });
+
+        // Modal specific renders
+        document.getElementById('modalRadios').addEventListener('show', renderRadiosTable);
+
         // ============================================
-        // INICIALIZAÇÃO
+        // INITIALIZATION
         // ============================================
         
         document.addEventListener('DOMContentLoaded', function() {
-            // Inicializar banco de dados
             db.init();
             
-            // Inicializar autenticação
-            AUTH.init();
-            
-            // Inicializar autosave
-            AUTOSAVE.init();
-            
-            // Renderizar listas
-            renderPessoas();
-            renderClientes();
-            renderRadios();
-            
-            // Configurar data mínima
-            document.getElementById('dataInstalacao').min = new Date().toISOString().split('T')[0];
+            // Check for saved session
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                loadApp();
+            }
         });
     </script>
 </body>
